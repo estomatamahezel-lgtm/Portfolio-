@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Minimal Edition</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #5b6475;
+        --accent: #0ea5e9;
+        --accent-2: #f97316;
+        --border: #e6e6e6;
+        --shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(circle at 15% 20%, #dff3ff, transparent 28%),
+          radial-gradient(circle at 80% 0%, #ffe7d6, transparent 30%), var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+      a {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .shell {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 42px 22px 96px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 32px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo .mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #ffffffcc;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        transition: all 0.2s ease;
+        backdrop-filter: blur(6px);
+      }
+      nav a:hover {
+        color: var(--text);
+        border-color: var(--accent);
+        box-shadow: var(--shadow);
+      }
+      .hero {
+        background: var(--card);
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 36px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 28px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #e0f2fe;
+        color: #075985;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .hero h1 {
+        margin: 16px 0 12px;
+        font-size: 42px;
+        letter-spacing: -0.8px;
+      }
+      .hero p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), #22d3ee);
+        color: white;
+        border: none;
+        box-shadow: var(--shadow);
+      }
+      .btn.secondary {
+        background: #f8fafc;
+        color: var(--text);
+      }
+      .meta {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      section {
+        margin-top: 46px;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: 24px;
+      }
+      .tag {
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #eef2ff;
+        color: #3730a3;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .card p {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .pill-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .timeline {
+        display: grid;
+        gap: 14px;
+      }
+      .timeline-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow);
+      }
+      .timeline-item small {
+        color: var(--muted);
+        display: inline-block;
+        margin-bottom: 4px;
+      }
+      .contact {
+        background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+        border-radius: 20px;
+        padding: 28px;
+        color: white;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 12px;
+      }
+      .contact .links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .contact a {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: white;
+      }
+      footer {
+        margin-top: 38px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 14px;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="">
+          <div class="mark"></div>
+          <div>
+            <strong>Ma. Hezel Estomata</strong><br />
+            <span style="color: var(--muted)">Product Designer · Developer</span>
+          </div>
+        </div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero" id="about">
+        <div>
+          <span class="eyebrow">Portfolio 2025</span>
+          <h1>Building calm, human-centered digital products.</h1>
+          <p>
+            I blend strategy, design, and engineering to ship polished products.
+            I care about clarity, accessibility, and fast, maintainable code.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#work">View projects</a>
+            <a class="btn secondary" href="email:mahezelestomata@gmail.com">Email me</a>
+          </div>
+        </div>
+        <div class="meta">
+          <strong>Now</strong>: Designing dashboards, refining design systems,
+          and coaching teams on design/dev workflows.<br /><br />
+          <strong>Toolkit</strong>: Figma, React, TypeScript, Tailwind,
+          Node/Express, accessibility, rapid prototyping.
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="section-head">
+          <h2>Featured work</h2>
+          <span class="tag">3 projects</span>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Insight Dashboard</h3>
+            <p>Analytics app redesign with a new design system and charts.</p>
+            <div class="pill-row">
+              <span class="pill">React</span>
+              <span class="pill">D3</span>
+              <span class="pill">Design System</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Mobile Banking</h3>
+            <p>Reimagined flows, improved NPS, and shipped responsive UI kit.</p>
+            <div class="pill-row">
+              <span class="pill">UX</span>
+              <span class="pill">Design Ops</span>
+              <span class="pill">Accessibility</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>AI Support Desk</h3>
+            <p>Built a support cockpit with GPT triage and real-time status.</p>
+            <div class="pill-row">
+              <span class="pill">Next.js</span>
+              <span class="pill">API</span>
+              <span class="pill">LLM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <span class="tag">Timeline</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <small>2023 — Present</small>
+            <strong>Lead Product Designer · Company</strong>
+            <p>Led design+front-end guild, launched design system v2.</p>
+          </div>
+          <div class="timeline-item">
+            <small>2020 — 2023</small>
+            <strong>Senior Frontend Engineer · Studio</strong>
+            <p>Built component libraries and performance-focused SPAs.</p>
+          </div>
+          <div class="timeline-item">
+            <small>2018 — 2020</small>
+            <strong>Freelance Developer</strong>
+            <p>Delivered fast marketing sites and prototypes for startups.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <span class="tag">Say hello</span>
+        </div>
+        <div class="contact">
+          <div>
+            Let’s collaborate on your next product. Email
+            <a href="email:mahezelestomata@gmail.com" style="color: white; text-decoration: underline"
+              >mahezelestomata@gmail.com</a
+            >
+            or connect below.
+          </div>
+          <div class="links">
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://dribbble.com" target="_blank">Dribbble</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>Minimal edition — update your details, projects, and links.</footer>
+    </div>
+  </body>
+</html>
+
